@@ -1,0 +1,12 @@
+[submodule "tools/upx"]
+	path = tools/upx
+	url = https://github.com/upx/upx.git
+[submodule "tools/detect-it-easy"]
+	path = tools/detect-it-easy
+	url = https://github.com/horsicq/Detect-It-Easy.git
+[submodule "tools/flare-floss"]
+	path = tools/flare-floss
+	url = https://github.com/mandiant/flare-floss.git
+[submodule "tools/capa"]
+	path = tools/capa
+	url = https://github.com/mandiant/capa.git

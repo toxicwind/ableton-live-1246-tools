@@ -1,0 +1,17 @@
+# Normalize line endings for cross-platform consistency
+* text=auto
+
+# Explicit: source/scripts stay LF
+*.py        text eol=lf
+*.ps1       text eol=crlf
+*.sh        text eol=lf
+*.bat       text eol=crlf
+*.md        text eol=lf
+*.txt       text eol=lf
+
+# Binary
+*.exe       binary
+*.dll       binary
+*.bin       binary
+*.o         binary
+*.a         binary
