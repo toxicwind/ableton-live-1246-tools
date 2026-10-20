@@ -70,6 +70,36 @@ Gotchas that caused endless "crashes" earlier:
 - `"Core Library is incomplete" / "not in database yet"` on first run is a one-time
   content index build; let Live finish scanning.
 
+## Post-setup: performance, theme & stem separation
+
+Verified working setup after authorization.
+
+### Low-latency audio (ASIO)
+Ableton defaults to `MME/DirectX` → ~90–280 ms latency (unusable). Install the universal
+ASIO driver and select it in Live:
+
+```
+winget install --id MichaelTippach.ASIO4ALL
+```
+
+Then in Live: **Preferences → Audio → Driver Type: ASIO** (ASIO4ALL). Re-open the
+ASIO control panel to pick the Windows output (headphones/speakers) → latency drops to
+~5–10 ms. Routing follows the Windows default output, so swapping headphones/speakers
+in Windows Just Works.
+
+### Evangelion Unit-01 theme
+A custom `.ask` (plain XML) was generated from the 12.4.6 schema (dark charcoal base,
+EVA purple `#7A3BD5` / Unit-01 green `#9ACD32` / lime `#B5FF63` / arm-panel orange
+`#E2943B`) and installed to:
+`C:\ProgramData\Ableton\Live 12 Suite\Resources\Themes\Evangelion Unit-01.ask`
+Select it under **Preferences → Look/Feel → Theme** (requires a Live restart to appear).
+Note: third-party Ableton `.ask` themes go in that same folder.
+
+### Stem separation
+Live 12's built-in stem separation is powered by the exe (`SeparateStems`,
+`SeparateStemsToNewAudioTracks`) + `DirectML.dll`. It is **not a browser device**:
+right-click an audio clip → **Separate → Drums / Harmony / Melody**.
+
 ## Usage
 
 ### 1. Patch the executable (headless)
