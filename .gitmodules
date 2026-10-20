@@ -13,3 +13,6 @@
 [submodule "tools/lt-theme-psw"]
 	path = tools/lt-theme-psw
 	url = https://github.com/PSW5/ableton-lt-theme-psw-remake.git
+[submodule "tools/ableton-git"]
+	path = tools/ableton-git
+	url = https://github.com/clintburgos/ableton-git.git

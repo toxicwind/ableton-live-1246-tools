@@ -39,6 +39,8 @@ git submodule update --init --recursive
 | Detect-It-Easy   | `tools/detect-it-easy` | Identify packer/compiler/protector |
 | flare-floss      | `tools/flare-floss`  | Deobfuscate embedded/obfuscated strings |
 | capa             | `tools/capa`         | Detect capabilities & obfuscation patterns |
+| ableton-git      | `tools/ableton-git`  | git wrapper managing Ableton project settings (git-lfs samples, .als XML diff) |
+| LT theme (PSW5)  | `tools/lt-theme-psw` | Real Ableton `.ask` theme ports |
 
 ## Requirements
 
