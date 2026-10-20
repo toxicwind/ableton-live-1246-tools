@@ -76,6 +76,15 @@ Gotchas that caused endless "crashes" earlier:
 
 Verified working setup after authorization.
 
+### Max-settings (apply)
+`scripts/apply_max_settings.cmd` (run as Admin) sets the scriptable OS-level max-audio
+settings and prints the in-app settings to set:
+- Power scheme → **High Performance** (prevents CPU throttling → crackles)
+- Disable Windows audio enhancements (latency)
+- Confirm ASIO4ALL + consolidated VST2/VST3 folders
+- Prints the exact Ableton Preferences to set (monospace above: ASIO driver, 128 buffer,
+  VST3 + custom VST2 folders, theme, Multi-Core Audio).
+
 ### Low-latency audio (ASIO)
 Ableton defaults to `MME/DirectX` → ~90–280 ms latency (unusable). Install the universal
 ASIO driver and select it in Live:
