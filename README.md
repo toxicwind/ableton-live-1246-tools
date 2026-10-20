@@ -22,6 +22,24 @@ AbletonLive-12.4.6-Tools/
     └── dep_walk.py                      ← Parse PE imports & check DLL deps
 ```
 
+## Deobfuscation / RE tools (git submodules)
+
+The Ableton 12.4.6 executable is packed at the section-header level. These
+submodules help unpack / analyze it. Clone with submodules:
+
+```
+git clone --recurse-submodules <repo-url>
+# or after clone:
+git submodule update --init --recursive
+```
+
+| Tool             | Path                 | Purpose |
+|------------------|----------------------|---------|
+| UPX              | `tools/upx`          | Detect/unpack UPX-style packing |
+| Detect-It-Easy   | `tools/detect-it-easy` | Identify packer/compiler/protector |
+| flare-floss      | `tools/flare-floss`  | Deobfuscate embedded/obfuscated strings |
+| capa             | `tools/capa`         | Detect capabilities & obfuscation patterns |
+
 ## Requirements
 
 - Windows 10/11, PowerShell, Python 3.11+
