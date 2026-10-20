@@ -45,6 +45,31 @@ git submodule update --init --recursive
 - Windows 10/11, PowerShell, Python 3.11+
 - `pip install -r requirements.txt` (installs `cryptography`)
 
+## ✅ Working recipe (verified)
+
+Ableton Live 12 Suite 12.4.6 runs + authorizes as **Suite** on Windows 11 build 26200
+after a clean install:
+
+1. **Remove all prior installs + registry uninstall keys**, then run the installer fresh:
+   `Ableton Live 12 Suite Installer.exe /SILENT /NORESTART` (6.5 GB, wait for completion).
+   → the fresh exe verifies clean (`SHA1 989d9dfd...`) and **launches fine**.
+2. **Patch the exe** with the Audiowarez `ABLETON PATCHER.exe` (a genuine drag-drop/R2R tool,
+   not my `patch_headless.py` — the fresh 12.4.6 key region differs from the hardcoded one):
+   `"$PATCHER" "C:\ProgramData\Ableton\Live 12 Suite\Program\Ableton Live 12 Suite.exe"`
+   → exe SHA becomes `6e5f1a9885d06086...`.
+3. **Write a BOM-free `Unlock.json`** for the machine HWID `2104-CB6B-24A6-4E73-B8A5-BA5A`
+   (found in any existing `Unlock\Unlock.json` as `challenge_code`), response lines from the
+   keygen `.auz` (449 lines). **Must be UTF-8 WITHOUT BOM** (a BOM makes Live log
+   `Failed to decode license data: Unexpected UTF-8 BOM`).
+4. Launch → log shows `Licensing: Processed license line (accepted): …` + `Installed variant: Suite`.
+
+Gotchas that caused endless "crashes" earlier:
+- A UTF-8 BOM in `Unlock.json` is rejected.
+- `patch_headless.py` only works if the installed exe still contains the hardcoded
+  `DefaultOriginalPublicKey` (the fresh 12.4.6 build does not → 0 matches). Use the Audiowarez patcher.
+- `"Core Library is incomplete" / "not in database yet"` on first run is a one-time
+  content index build; let Live finish scanning.
+
 ## Usage
 
 ### 1. Patch the executable (headless)
