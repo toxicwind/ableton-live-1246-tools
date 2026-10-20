@@ -10,3 +10,6 @@
 [submodule "tools/capa"]
 	path = tools/capa
 	url = https://github.com/mandiant/capa.git
+[submodule "tools/lt-theme-psw"]
+	path = tools/lt-theme-psw
+	url = https://github.com/PSW5/ableton-lt-theme-psw-remake.git
