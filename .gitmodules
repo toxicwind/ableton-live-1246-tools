@@ -16,3 +16,6 @@
 [submodule "tools/ableton-git"]
 	path = tools/ableton-git
 	url = https://github.com/clintburgos/ableton-git.git
+[submodule "tools/ableton-preferences"]
+	path = tools/ableton-preferences
+	url = https://github.com/victorino62/Ableton_Preferences.git
