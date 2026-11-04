@@ -166,3 +166,29 @@ powershell -ExecutionPolicy Bypass -File scripts/disable_defender_permanent.ps1
   `Options: initialization done` when launched with a config migrated from an older
   Live version; a fresh `AppData\Roaming\Ableton\Live 12.4.6` config is required.
 - License generation replicates `rufoa/ableton` `kg.py` and was cross-verified.
+---
+
+## SWAM Orchestra Bundle (R2R) — install/verify scaffold
+
+PowerShell scaffolding for the Audio Modeling SWAM Orchestra Bundle v3.12.1 [R2R]
+(bundle lives in `C:\vst back ups\Audio Modeling - SWAM Orchestra Bundle v3.12.1 [R2R]`).
+
+### Files
+- `scripts/swam-lib.psm1`      — module: state snapshot, silent installer, register, hosts repair, Ableton log check
+- `scripts/Invoke-SwamSetup.ps1` — one-shot: repair hosts -> install missing -> register -> verify
+
+### Usage
+``powershell
+# check only (no changes)
+pwsh -File scripts\Invoke-SwamSetup.ps1 -VerifyOnly
+
+# full install/repair (elevated recommended — hosts file needs admin)
+pwsh -File scripts\Invoke-SwamSetup.ps1
+``
+
+### Gotchas encoded in the scaffold
+- **hosts file block entries** (`0.0.0.0 backend.audiomodeling.com`) make all SWAM plugins refuse to start — R2R versions scan for them. `Repair-SwamHosts` removes them.
+- **String Sections v1.6.1 is content-only** (Section presets/IRs inside the solo string plugins) — no separate .vst3 is expected.
+- License keystore: `%APPDATA%\Audio Modeling\UserData\AM_KeyStore.swmk` (must exist, ~4 KB).
+- `C:\Program Files\Common Files\VST3\SWAM` may be a **junction** to the old 2021 SymLink bundle — legacy v2 flat .vst3 files there are expected to coexist with the v3.12.1 bundles in `VST3\Audio Modeling`.
+- Verify with `Test-SwamInAbleton`: scans the newest `%APPDATA%\Ableton\Live 12.4.x\Preferences\Log.txt` for `plugin processor successfully loaded: Audio Modeling` lines.
